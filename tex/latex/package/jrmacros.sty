@@ -1,0 +1,142 @@
+%Julian Rosen's commonly used macros, last updated Oct 17, 2013
+\RequirePackage{amssymb,amsthm, latexsym, amsfonts, amscd, amsmath, enumerate, nicefrac,mathrsfs,calc,changepage,marginnote,enumitem,environ}
+
+%Wide list environments
+\newenvironment{wenumerate}
+{\begin{enumerate}[leftmargin=*,itemsep=5pt]}{\end{enumerate}}
+
+\newenvironment{wea}
+{\begin{enumerate}[leftmargin=*,itemsep=5pt,label=(\Alph*)]}{\end{enumerate}}
+
+\newenvironment{witemize}
+{\begin{itemize}[leftmargin=*]}{\end{itemize}}
+
+\newenvironment{senumerate}
+{\begin{enumerate}[itemsep=10pt]}{\end{enumerate}}
+
+\newcommand\ack{\section*{Acknowledgements}}
+
+%\RequirePackage{fontenc}
+%\RequirePackage[OT2,OT1]{fontenc}
+%\DeclareSymbolFont{cyrletters}{OT2}{wncyr}{m}{n}
+%\DeclareMathSymbol{\sha}{\mathalpha}{cyrletters}{"78}
+
+%Links
+\RequirePackage{hyperref,color}
+\RequirePackage[usenames,dvipsnames]{xcolor}
+%\RequirePackage[usenames]{xcolor}
+\hypersetup{pdftitle={},pdfauthor={},colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue,linktoc=all}
+
+%Notes
+\def\hidenotes{\long\def\inline##1##2##3{} \def\inlinewide##1##2##3{} \def\marg##1##2##3{}}
+
+
+\def\shownotes{\long\def\inline##1##2##3{{\color{##1}\par\vspace{-0\baselineskip}\vspace{3mm}\noindent\makebox[\linewidth]{\rule{\paperwidth}{1.4pt}}\vspace*{1mm}\newline\hspace*{-1in}\hspace*{-\oddsidemargin}
+{\Large ##2}\vspace*{-\baselineskip}%\vspace*{-\baselineskip}\vspace*{-1mm}
+\begin{adjustwidth}{8mm}{7mm} \noindent
+##3\newline\end{adjustwidth}\vspace*{-\baselineskip}\vspace*{-\baselineskip}\vspace{3mm}\par\noindent\makebox[\linewidth]{\rule{\paperwidth}{1.4pt}}}}}
+%\def\inlinewide##1##2##3{ \begin{adjustwidth}{0mm}{0cm}\mbox{}\par \noindent
+%{\color{##1}\hspace{-1.6cm}{\large ##2}\vspace{-\baselineskip}\\##3}
+%\newline\end{adjustwidth}}  \def\marg##1##2##3{\marginnote{\color{##1}{\large ##2}\\{\small ##3}}[-.8cm]}
+%
+% Two \inline commands given in sequence produces incorrect output
+
+
+\shownotes
+
+%\newcommand\note[1]{\inline{Green}{Note:}{#1}}
+%\newcommand\todo[1]{\inline{BurntOrange}{To do:}{#1}}
+%\newcommand\margnote[1]{\marg{Green}{Note:}{#1}}
+
+
+%Unnumbered footnote
+\makeatletter
+\newcommand\blfootnote{\xdef\@thefnmark{}\@footnotetext}
+\makeatother
+
+\newcommand\ds{\displaystyle}
+
+%mathbb
+\newcommand\Z{\mathbb{Z}}
+\newcommand\Q{\mathbb{Q}}
+\newcommand\R{\mathbb{R}}
+\newcommand\C{\mathbb{C}}
+\newcommand\F{\mathbb{F}}
+\renewcommand\P{\mathbb{P}}
+\newcommand\I{\mathbb{I}}
+\newcommand\J{\mathbb{J}}
+\newcommand\N{\mathbb{N}}
+\newcommand\V{\mathbb{V}}
+\newcommand\Qb{\overline{\Q}}
+\newcommand\G{\mathbb{G}}
+
+%mathcal
+\newcommand\cA{\mathcal{A}}          \newcommand\cR{\mathcal{R}}          \newcommand\cM{\mathcal{M}}          \newcommand\cL{\mathcal{L}}          \newcommand\cH{\mathcal{H}}
+\newcommand\cC{\mathcal{C}}          \newcommand\cO{\mathcal{O}}          \newcommand\cP{\mathcal{P}}          \newcommand\cS{\mathcal{S}}          \newcommand\cT{\mathcal{T}}          \newcommand\cQ{\mathcal{Q}}         \newcommand\cJ{\mathcal{J}}            \newcommand\cG{\mathcal{G}}          \newcommand\cE{\mathcal{E}}          \newcommand\cK{\mathcal{K}}
+\newcommand\cU{\mathcal{U}}          \newcommand\cV{\mathcal{V}}          \newcommand\cW{\mathcal{W}}         \newcommand\cZ{\mathcal{Z}}
+\newcommand\cI{\mathcal{I}}          \newcommand\cB{{\mathcal B}}           \newcommand\cF{{\mathcal F}}         \newcommand\cD{\mathcal{D}}
+
+%mathfrak
+\newcommand\fa{\mathfrak{a}}         \newcommand\fc{\mathfrak{c}}         \newcommand\fp{\mathfrak{p}}         \newcommand\fP{\mathfrak{P}}         \newcommand\fm{\mathfrak{m}}
+\newcommand\ff{\mathfrak{f}}         \newcommand\fg{\mathfrak{g}}         \newcommand\fh{\mathfrak{h}}         \newcommand\fD{\mathfrak{D}}         \newcommand\fd{\mathfrak{d}}
+\newcommand\fo{\mathfrak{o}}         \newcommand\fq{\mathfrak{q}}         \newcommand\fQ{\mathfrak{Q}}         \newcommand\ft{\mathfrak{t}}         \newcommand\fu{\mathfrak{u}}
+\newcommand\fS{\mathfrak{S}}
+ \newcommand\fH{\mathfrak{H}}
+ \newcommand\fZ{\mathfrak{Z}}
+
+% Operators
+\renewcommand\hom{\operatorname{Hom}}
+\newcommand\coker{\operatorname{coker}}          \newcommand\im{\operatorname{im}}
+\newcommand\li{\operatorname{Li}}
+\newcommand\id{\operatorname{Id}}          \newcommand\rank{\operatorname{rank}}          \newcommand\set{\operatorname{Set}}
+\newcommand\grp{\operatorname{Grp}}          \newcommand\re{\operatorname{Re}}          \newcommand\qs{\operatorname{QSym}}          \newcommand\range{\operatorname{range}}
+%\newcommand\null{\operatorname{null}}          
+\newcommand\ob{\operatorname{Ob}}       
+\newcommand\proj{\operatorname{proj}}
+\newcommand\gal{\operatorname{Gal}}
+\newcommand\spec{\operatorname{Spec}}
+\newcommand\aut{\operatorname{Aut}}
+\def\fun{\operatorname{Fun}}
+
+%mathscr
+\newcommand\sC{\mathscr{C}}          \newcommand\sB{\mathscr{B}}          \newcommand\sF{\mathscr{F}}          \newcommand\sL{\mathscr{L}}          \newcommand\sI{\mathscr{I}}          \newcommand\sJ{\mathscr{J}}
+
+%Multiple harmonic sums
+\renewcommand\H{H_{p-1}}          \newcommand\s{\,\sha\,}          \newcommand\bs{\underline{\mathbf{s}}}          \newcommand\Zh{\Z[1/2]}          \newcommand\h{\fH}          \newcommand\hh{\hat{\h}}          \newcommand\hhqs{(\hh^1\hspace{-.1cm},*)}          \newcommand\bt{\underline{\mathbf{t}}}          \newcommand\rf{\prec}
+\newcommand\hqs{(\h^1\hspace{-.1cm},*)}          \newcommand\Is{\mathcal{I}}          \newcommand\Js{\mathcal{J}}          \newcommand\p{\phi}          \newcommand\ps{\varphi}          \newcommand\A{\hat{\Lambda}}          \newcommand\clid[1]{\overline{(#1)}}          \newcommand\abcl[1]{\widetilde{(#1)}}            \newcommand\od{\overline{d}}
+\newcommand\ac{\operatorname{Ac}}          \newcommand\qsh{\widehat{\qs}}
+
+%General math
+\DeclareRobustCommand{\stirling}{\genfrac[]{0pt}{}}
+\newcommand\lp{\left(}          \newcommand\rp{\right)}          \newcommand\bl{\underline{\hspace{.4cm}}}          \newcommand\vx{\vec{x}}          \newcommand\vy{\vec{y}}
+\newcommand\vz{\vec{z}}          \newcommand\vn{\vec{0}}          \newcommand\vv{\vec{v}}          \newcommand\vu{\vec{u}}          \newcommand\vw{\vec{w}}
+\newcommand\lcv{\left[\begin{array}{c}}          \newcommand\rcv{\end{array}\right]}          \newcommand\surj{\twoheadrightarrow}
+\newcommand\inj{\hookrightarrow}          \newcommand\gap{\hspace{5mm}}       \newcommand\ltwomat{\left[\begin{array}{cc}}       \newcommand\rtwomat{\end{array}\right]}
+\newcommand\lthmat{\left[\begin{array}{ccc}}       \newcommand\rthmat{\end{array}\right]}
+\newcommand\mtt[4]{\left[\begin{array}{cc}#1&#2\\#3&#4\end{array}\right]}
+\newcommand{\ve}[1]{\left\langle#1\right\rangle}
+
+
+%Motivic stuff
+\newcommand\dr{\mathfrak{dr}}
+\newcommand\Zd{\zeta^{\dr}}
+\newcommand\zd{\Zd}
+\newcommand\Pd{\cP^{\dr}}
+\newcommand\m{\mathfrak{m}}
+\newcommand\Pm{\cP^\m}
+\newcommand\Pdh{\hat{\cP}^{\dr}}
+\newcommand\Zm{\zeta^\m}
+\newcommand\zm{\Zm}
+\newcommand\iso{\xrightarrow{\sim}}
+
+
+\newcommand\freshpage{\newpage}
+
+%Assignments
+\NewEnviron{solution}{}
+
+\newcommand{\showsolution}{\RenewEnviron{solution}{{ \smallskip\color{Green} \textbf{Solution:} \BODY}}
+\renewcommand\vfill{}
+\renewcommand\freshpage{}
+%\renewcommand\newpage{}
+}
